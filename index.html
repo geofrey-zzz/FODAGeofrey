@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Geofrey Calle - Portafolio Estratégico</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "navy": "#001F3F",
+                        "cyan-highlight": "#00E5FF",
+                        "glass-white": "rgba(255, 255, 255, 0.7)",
+                        "soft-blue": "#EBF5FF",
+                        "azure": "#3B82F6",
+                        "background-light": "#F8FAFC",
+                        "surface": "#FFFFFF",
+                    },
+                    fontFamily: {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"],
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-slate-950 text-white font-sans;
+            }
+        }
+
+        /* Screen 1 Specific Styles */
+        .hero-gradient {
+            background: linear-gradient(135deg, #001F3F 0%, #2b8cee 100%);
+        }
+        .glass-panel {
+            @apply bg-white/10 backdrop-blur-md border border-white/10;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+        .dark .glass-panel {
+            @apply bg-slate-900/60 border-slate-700/50;
+        }
+        .streaming-card {
+            transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .streaming-card:hover {
+            transform: scale(1.05) translateY(-8px);
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .glossy-texture {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.05) 100%);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(43, 140, 238, 0.4);
+        }
+        .floating-icon {
+            filter: drop-shadow(0 10px 15px rgba(0, 31, 63, 0.2));
+        }
+
+        /* Screen 2 Specific Styles */
+        .bg-pattern {
+            background-color: #020617;
+            background-image: radial-gradient(at 0% 0%, hsla(210, 100%, 10%, 1) 0, transparent 50%), 
+                              radial-gradient(at 100% 100%, hsla(210, 100%, 5%, 1) 0, transparent 50%);
+            position: relative;
+        }
+        .edit-icon-overlay {
+            @apply opacity-5 pointer-events-none absolute text-primary;
+            font-family: 'Material Symbols Outlined';
+        }
+        .radar-grid {
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 1;
+            fill: none;
+        }
+        .radar-axis {
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 1;
+        }
+        .radar-area {
+            fill: rgba(43, 140, 238, 0.2);
+            stroke: #2b8cee;
+            stroke-width: 2;
+        }
+        .radar-point {
+            fill: #2b8cee;
+            filter: drop-shadow(0 0 4px rgba(43, 140, 238, 0.5));
+        }
+        .perspective-3d {
+            perspective: 1000px;
+        }
+        .rotate-3d {
+            transform: rotateX(15deg) rotateY(-5deg);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        const Navbar = () => {
+            const navigate = useNavigate();
+            return (
+                <nav class="fixed top-0 w-full z-50 glass-panel border-b border-white/5">
+                    <div class="max-w-[1400px] mx-auto px-8 h-20 flex items-center justify-between">
+                        <div class="flex items-center gap-10">
+                            <div class="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
+                                <div class="size-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/30 rotate-3">
+                                    <span class="material-symbols-outlined text-white font-bold text-2xl">movie</span>
+                                </div>
+                                <span class="text-2xl font-extrabold tracking-tighter text-white italic">Mi <span class="text-primary">Perfil</span></span>
+                            </div>
+                            <div class="hidden lg:flex items-center gap-8">
+                                <Link class="text-sm font-bold text-white hover:text-primary transition-all flex items-center gap-1" to="/">Inicio</Link>
+                                <a class="text-sm font-bold text-white/50 hover:text-white transition-all" href="#diagnosis">FODA</a>
+                                <Link class="text-sm font-bold text-white/50 hover:text-white transition-all" to="/dashboard">Estrategias</Link>
+                                <a class="text-sm font-bold text-white/50 hover:text-white transition-all" href="#proyectos">Proyectos</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="material-symbols-outlined text-white/40 cursor-pointer hover:text-primary transition-colors">search</span>
+                            <div class="flex items-center gap-3 bg-white/5 p-1 pr-4 rounded-full border border-white/10">
+                                <div class="size-8 rounded-full bg-cover bg-center ring-2 ring-primary/20" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDfxSuDD_rNW6s9stgXFM2IeERLrct7nWZCEImCmh0mVCdOQ8xF5Hq-h0FRMJ2E_Tm-P-AU_S05QKLW2ly3R4UUl4KSGsMGX7EvOpZDvjbvJqaWmXPwekQGrpNQet2ACDHgQPMHcalto1WF9tfcQotfowbEdw88gsSmzuWyoUTm7sypxDvBg6OSag7XAgIuGQ7lVw1v0H8th6659Alu-SLYSqsjVy0ID3pTb6BrzKfvwc8egfxj5U6Ts0RD2Neoki4vY9iYQTRZWhg')"}}></div>
+                                <span class="text-xs font-black tracking-wide text-white">PREMIUM</span>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        const Footer = () => (
+            <footer class="max-w-[1400px] mx-auto px-8 py-16 border-t border-white/5 text-center space-y-4">
+                <div class="flex justify-center gap-8 mb-4">
+                    <span class="text-white/40 text-xs font-black uppercase tracking-widest cursor-pointer hover:text-primary">Términos</span>
+                    <span class="text-white/40 text-xs font-black uppercase tracking-widest cursor-pointer hover:text-primary">Privacidad</span>
+                    <span class="text-white/40 text-xs font-black uppercase tracking-widest cursor-pointer hover:text-primary">Contacto</span>
+                </div>
+                <p class="text-[10px] text-white/30 uppercase tracking-[0.3em] font-black">
+                    PRODUCIDO CON PRECISIÓN PARA EL ALTO CRECIMIENTO • 2024 • GEOF_CALLE_STUDIOS
+                </p>
+            </footer>
+        );
+
+        const HomePage = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="bg-slate-950">
+                    <Navbar />
+                    <main class="max-w-[1400px] mx-auto px-8 pt-28 pb-20 space-y-20">
+                        <section class="relative h-[550px] w-full rounded-[2.5rem] overflow-hidden shadow-2xl group">
+                            <div class="absolute inset-0 bg-cover bg-center scale-105 group-hover:scale-100 transition-transform duration-1000" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQw_nc5wcxfAyUu49DyPBH_Rol_9H0OcMp-0ociASwhRtpkLAG4XgkfOgQswis-fiEVVYi5m-eNVKnf5sYbbcB84KCo_d4AC4qds1v4FPrum9aPqUm5z3e9x726KWWJmrK1KAl4GRwvxLFC76uJgyeQ15UmxSd2aX1hieCwQcAzZMi08N_qKhjFmgjjUei8OEraMol-hTav79yZ8gb-dcl09dhDL2j31tNEiBV8bYuXvgmUtvV8ZXgKElk39ojoIOfskx4UeJ42dA')"}}></div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/60 to-transparent"></div>
+                            <div class="absolute right-20 top-1/4 floating-icon animate-bounce" style={{animationDuration: '4s'}}>
+                                <div class="glass-panel p-6 rounded-3xl border-primary/30 flex items-center gap-4">
+                                    <span class="material-symbols-outlined text-5xl text-primary">videocam</span>
+                                    <div>
+                                        <div class="h-2 w-24 bg-primary/20 rounded-full mb-2"></div>
+                                        <div class="h-2 w-16 bg-primary/10 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="relative h-full flex flex-col justify-center px-16 max-w-2xl space-y-6">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-3 py-1 rounded bg-primary text-white text-[10px] font-black tracking-[0.2em] uppercase">Estreno: 2024</span>
+                                    <div class="flex gap-1">
+                                        {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-yellow-400 text-sm">star</span>)}
+                                    </div>
+                                </div>
+                                <h1 class="text-7xl font-black text-white leading-none tracking-tight">Geofrey Calle</h1>
+                                <p class="text-xl text-white/80 font-medium leading-relaxed">Redefiniendo la narrativa visual a través del <span class="text-primary font-bold">Diseño Fullstack</span> y el <span class="text-cyan-highlight font-bold">Motion Graphics</span> de alto impacto.</p>
+                                <div class="flex items-center gap-4 pt-4">
+                                    <button onClick={() => navigate('/dashboard')} class="bg-white text-navy px-10 py-4 rounded-xl font-black text-sm flex items-center gap-3 hover:bg-primary hover:text-white transition-all shadow-xl">
+                                        <span class="material-symbols-outlined fill-1">play_arrow</span>
+                                        CONTINUAR CURIOSIDAD
+                                    </button>
+                                    <button class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-xl font-black text-sm flex items-center gap-3 hover:bg-white/20 transition-all">
+                                        <span class="material-symbols-outlined">add</span>
+                                        MI LISTA
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="space-y-8" id="diagnosis">
+                            <div class="flex items-end justify-between">
+                                <h2 class="text-2xl font-black tracking-tight text-white uppercase">
+                                    Trending: <span class="text-primary">Diagnóstico Estratégico</span>
+                                </h2>
+                                <div class="h-[px] flex-grow mx-8 bg-white/10 mb-3"></div>
+                                <Link to="/dashboard" class="text-xs font-black text-primary uppercase tracking-widest hover:underline">Ver todo</Link>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {[
+                                    { title: 'Fortalezas', color: 'border-t-primary', icon: 'trending_up', items: ['Arquitectura React/Next.js', 'Motion Graphics Expert', 'Diseño Narrativo'] },
+                                    { title: 'Debilidades', color: 'border-t-white/40', icon: 'error_outline', items: ['Backend Escalable (Node)', 'Resistencia Rutina'] },
+                                    { title: 'Oportunidades', color: 'border-t-cyan-highlight', icon: 'lightbulb', items: ['Herramientas IA Video', 'Agencias High-End'] },
+                                    { title: 'Amenazas', color: 'border-t-red-400', icon: 'warning', items: ['Automatización UI', 'Saturación Creativa'] }
+                                ].map((cat, idx) => (
+                                    <div key={idx} class={`streaming-card glass-panel rounded-2xl overflow-hidden border-t-4 ${cat.color} group cursor-pointer`}>
+                                        <div class="p-6 space-y-4">
+                                            <div class="flex justify-between items-start">
+                                                <h3 class="text-xs font-black text-white/60 uppercase tracking-[0.2em]">Series: {cat.title}</h3>
+                                                <span class="material-symbols-outlined text-primary">{cat.icon}</span>
+                                            </div>
+                                            <div class="space-y-3">
+                                                {cat.items.map((item, i) => (
+                                                    <div key={i} class="p-3 bg-white/5 rounded-xl text-sm font-bold text-white/80 hover:bg-white/10 transition-colors">{item}</div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div class="absolute inset-0 glossy-texture pointer-events-none opacity-50"></div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        <section class="space-y-8" id="proyectos">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-2xl font-black tracking-tight text-white uppercase">Producciones <span class="text-primary">Recientes</span></h2>
+                                <div class="flex gap-2">
+                                    <button class="size-10 rounded-full glass-panel border border-white/10 flex items-center justify-center text-white hover:bg-primary transition-all">
+                                        <span class="material-symbols-outlined">chevron_left</span>
+                                    </button>
+                                    <button class="size-10 rounded-full glass-panel border border-white/10 flex items-center justify-center text-white hover:bg-primary transition-all">
+                                        <span class="material-symbols-outlined">chevron_right</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 overflow-x-auto hide-scrollbar pb-10 px-2 -mx-2 snap-x snap-mandatory">
+                                {[
+                                    { title: "Reel Comercial 2024", tags: ["After Effects", "Premiere"], icon: "play_circle" },
+                                    { title: "TikTok Series: Tech Hub", tags: ["CapCut", "Runway AI"], icon: "auto_videocam" },
+                                    { title: "Corporativo 'Future'", tags: ["DaVinci", "VFX"], icon: "movie_filter" }
+                                ].map((p, idx) => (
+                                    <div key={idx} class="min-w-[420px] snap-start streaming-card">
+                                        <div class="relative aspect-video rounded-2xl overflow-hidden glass-panel border-white/10 group shadow-lg">
+                                            <div class="absolute inset-0 bg-navy/20 group-hover:bg-transparent transition-colors"></div>
+                                            <div class="absolute inset-0 flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-6xl text-white/20 group-hover:scale-110 transition-transform">{p.icon}</span>
+                                            </div>
+                                            <div class="absolute inset-0 bg-gradient-to-t from-navy to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+                                                <div class="flex items-center justify-between mb-4">
+                                                    <div class="bg-white/20 backdrop-blur-md p-3 rounded-full text-white">
+                                                        <span class="material-symbols-outlined fill-1">play_arrow</span>
+                                                    </div>
+                                                    <div class="flex gap-2">
+                                                        <span class="material-symbols-outlined text-white">add_circle</span>
+                                                        <span class="material-symbols-outlined text-white">thumb_up</span>
+                                                    </div>
+                                                </div>
+                                                <h4 class="text-xl font-black text-white">{p.title}</h4>
+                                                <div class="flex gap-2 mt-2">
+                                                    {p.tags.map((tag, i) => (
+                                                        <React.Fragment key={i}>
+                                                            <span class="text-[10px] text-white/70 font-bold uppercase tracking-widest">{tag}</span>
+                                                            {i < p.tags.length - 1 && <span class="text-[10px] text-white/70 font-bold uppercase tracking-widest">•</span>}
+                                                        </React.Fragment>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const DashboardPage = () => {
+            const navigate = useNavigate();
+            return (
+                <div class="flex min-h-screen bg-pattern overflow-hidden relative">
+                    <span class="edit-icon-overlay text-[150px] top-10 left-10">movie</span>
+                    <span class="edit-icon-overlay text-[200px] bottom-20 right-10">play_circle</span>
+                    <span class="edit-icon-overlay text-[120px] top-1/2 left-1/4">timeline</span>
+                    
+                    <aside class="w-64 glass-panel border-r border-white/5 h-screen sticky top-0 flex flex-col z-20 shadow-sm">
+                        <div class="p-6">
+                            <div class="flex items-center gap-3 mb-10 cursor-pointer" onClick={() => navigate('/')}>
+                                <div class="size-10 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
+                                    <span class="material-symbols-outlined text-white font-bold">bolt</span>
+                                </div>
+                                <div>
+                                    <h1 class="text-white text-base font-bold leading-none">Creative Suite</h1>
+                                    <p class="text-primary text-[10px] uppercase tracking-widest mt-1 font-semibold">V2 Profesional</p>
+                                </div>
+                            </div>
+                            <nav class="flex flex-col gap-2">
+                                <Link class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white font-semibold shadow-md shadow-primary/20 transition-all" to="/dashboard">
+                                    <span class="material-symbols-outlined">dashboard</span>
+                                    <span class="text-sm">Tablero</span>
+                                </Link>
+                                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/60 hover:bg-white/5 hover:text-white transition-all" href="#">
+                                    <span class="material-symbols-outlined">analytics</span>
+                                    <span class="text-sm">Análisis FODA</span>
+                                </a>
+                                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/60 hover:bg-white/5 hover:text-white transition-all" href="#">
+                                    <span class="material-symbols-outlined">track_changes</span>
+                                    <span class="text-sm">Estrategia CAME</span>
+                                </a>
+                            </nav>
+                        </div>
+                        <div class="mt-auto p-6 flex flex-col gap-4">
+                            <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                                <p class="text-white/50 text-[11px] uppercase tracking-wider mb-2 font-bold">Índice de Crecimiento</p>
+                                <div class="flex items-end gap-2">
+                                    <span class="text-2xl font-bold text-white">92%</span>
+                                    <span class="text-primary text-xs font-medium pb-1">+12%</span>
+                                </div>
+                                <div class="w-full bg-white/10 h-1 rounded-full mt-3 overflow-hidden">
+                                    <div class="bg-primary h-full w-[92%]"></div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-white text-navy py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all shadow-lg">
+                                <span class="material-symbols-outlined text-[20px]">file_download</span>
+                                Exportar Reporte
+                            </button>
+                        </div>
+                    </aside>
+
+                    <main class="flex-1 overflow-y-auto z-10">
+                        <div class="max-w-6xl mx-auto px-8 py-10">
+                            <div class="flex flex-wrap justify-between items-end gap-6 mb-12">
+                                <div class="max-w-2xl">
+                                    <h2 class="text-white text-5xl font-black leading-tight tracking-tight mb-4">Dashboard Interactivo de <br/><span class="text-primary">FODA y CAME</span></h2>
+                                    <p class="text-white/60 text-lg">Análisis de crecimiento dinámico y planificación estratégica para profesionales creativos como <span class="font-bold text-white/80">Geofrey Calle</span>.</p>
+                                </div>
+                                <div class="flex gap-3">
+                                    <div class="glass-panel px-4 py-2 rounded-lg flex items-center gap-2">
+                                        <div class="size-2 bg-primary rounded-full animate-pulse"></div>
+                                        <span class="text-xs font-medium text-white/80">Sesión de Estrategia Activa</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+                                <div class="lg:col-span-2 glass-panel rounded-2xl p-8 shadow-sm">
+                                    <div class="flex justify-between items-start mb-8">
+                                        <div>
+                                            <h4 class="text-white text-lg font-bold">Pilares Ascendentes</h4>
+                                            <p class="text-white/40 text-sm font-medium">Fortalezas y Oportunidades de Mercado</p>
+                                        </div>
+                                        <span class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Alto Impacto</span>
+                                    </div>
+                                    <div class="grid grid-cols-7 gap-4 items-end h-48 px-2">
+                                        {[100, 70, 40, 90, 30, 60, 55].map((h, i) => (
+                                            <div key={i} class="flex flex-col items-center gap-2">
+                                                <div class="w-full bg-white/5 rounded-t-lg relative group h-full">
+                                                    <div class="absolute bottom-0 left-0 right-0 bg-primary rounded-t-lg transition-all group-hover:brightness-110" style={{height: `${h}%`}}></div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                                
+                                <div class="glass-panel rounded-2xl p-6 shadow-sm flex flex-col items-center relative overflow-hidden group perspective-3d">
+                                    <div class="w-full text-left mb-4">
+                                        <h4 class="text-white text-sm font-bold">Equilibrio Estratégico</h4>
+                                        <p class="text-white/40 text-[10px] font-medium uppercase tracking-widest">Vista Radar FODA</p>
+                                    </div>
+                                    <div class="relative w-full aspect-square flex items-center justify-center rotate-3d group-hover:transform-none transition-transform duration-700">
+                                        <svg class="w-48 h-48 drop-shadow-2xl" viewBox="0 0 200 200">
+                                            <polygon class="radar-grid" points="100,20 180,100 100,180 20,100"></polygon>
+                                            <polygon class="radar-grid" points="100,40 160,100 100,160 40,100"></polygon>
+                                            <polygon class="radar-area" points="100,28 164,100 100,132 52,100"></polygon>
+                                            <circle class="radar-point" cx="100" cy="28" r="3"></circle> 
+                                            <circle class="radar-point" cx="164" cy="100" r="3"></circle> 
+                                            <circle class="radar-point" cx="100" cy="132" r="3"></circle> 
+                                            <circle class="radar-point" cx="52" cy="100" r="3"></circle> 
+                                        </svg>
+                                    </div>
+                                    <div class="mt-6 w-full flex justify-between gap-2">
+                                        <div class="text-center flex-1">
+                                            <p class="text-[8px] font-bold text-white/40 uppercase">Potencial</p>
+                                            <p class="text-xs font-black text-primary">85%</p>
+                                        </div>
+                                        <div class="text-center flex-1 border-x border-white/5">
+                                            <p class="text-[8px] font-bold text-white/40 uppercase">Riesgo</p>
+                                            <p class="text-xs font-black text-white/80">32%</p>
+                                        </div>
+                                        <div class="text-center flex-1">
+                                            <p class="text-[8px] font-bold text-white/40 uppercase">Acción</p>
+                                            <p class="text-xs font-black text-azure">74%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                {[
+                                    { label: 'CORREGIR', title: 'Sistematizar Workflow', color: 'border-l-red-500' },
+                                    { label: 'AFRONTAR', title: 'Colab 3D Remota', color: 'border-l-blue-500' },
+                                    { label: 'MANTENER', title: 'Maestría de Color', color: 'border-l-primary' },
+                                    { label: 'EXPLOTAR', title: 'Laboratorio de IA', color: 'border-l-yellow-500' }
+                                ].map((s, idx) => (
+                                    <div key={idx} class={`glass-panel p-5 rounded-2xl hover:border-primary transition-all cursor-pointer group border-l-4 ${s.color} shadow-sm`}>
+                                        <span class={`text-[10px] font-bold uppercase tracking-widest block mb-2`}>{s.label}</span>
+                                        <h4 class="text-white font-bold mb-2 group-hover:text-primary transition-colors">{s.title}</h4>
+                                        <p class="text-white/50 text-xs">Apalancar estrategias dinámicas para optimizar el rendimiento global.</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        };
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/dashboard" element={<DashboardPage />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
